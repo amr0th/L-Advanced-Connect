@@ -3,8 +3,7 @@ L-Connect Advanced uses these separate programs and libraries:
 OpenRGB (folder OpenRGB), GPL-2.0-or-later. https://gitlab.com/CalcProgrammer1/OpenRGB
   Built from the branch hyperx-haste2-origins2-1800, which adds two HyperX devices. If you pass this
   installer on to other people, you must also offer them the source of that branch.
-FFmpeg 9.1 essentials (folder ffmpeg), GPL-3.0-or-later, built by gyan.dev. https://ffmpeg.org, https://www.gyan.dev/ffmpeg/builds/
-  The same duty applies: whoever passes it on must offer its source.
+FFmpeg 9.1 essentials, GPL-3.0-or-later, built by gyan.dev. Not included: the program offers to download it from there. https://ffmpeg.org, https://www.gyan.dev/ffmpeg/builds/
 LibreHardwareMonitor, MPL-2.0. https://github.com/LibreHardwareMonitor/LibreHardwareMonitor
 .NET, MIT. https://github.com/dotnet
 

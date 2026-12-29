@@ -18,7 +18,7 @@
           <Button x:Name="licences" DockPanel.Dock="Right" Content="View licences" VerticalAlignment="Center" Margin="24,0,0,0" Click="LicencesClicked" />
           <StackPanel>
             <TextBlock Text="Third-party software" />
-            <TextBlock Text="Includes OpenRGB, FFmpeg and LibreHardwareMonitor, each under its own licence." TextWrapping="Wrap" Style="{StaticResource Hint}" Margin="0,2,0,0" />
+            <TextBlock Text="Uses OpenRGB, FFmpeg and LibreHardwareMonitor, each under its own licence." TextWrapping="Wrap" Style="{StaticResource Hint}" Margin="0,2,0,0" />
           </StackPanel>
         </DockPanel>
       </Border>

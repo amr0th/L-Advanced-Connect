@@ -94,6 +94,36 @@ public class CoreTests
         Assert.True(limit.Allows(LogLimit.Window, 30, out _));
     }
 
+    private sealed class FakeSite(byte[] body, System.Net.HttpStatusCode code = System.Net.HttpStatusCode.OK) : System.Net.Http.HttpMessageHandler
+    {
+        protected override Task<System.Net.Http.HttpResponseMessage> SendAsync(System.Net.Http.HttpRequestMessage request, CancellationToken stop) =>
+            Task.FromResult(new System.Net.Http.HttpResponseMessage(code) { Content = new System.Net.Http.ByteArrayContent(body) });
+    }
+
+    [Fact]
+    public async Task FFmpeg_is_installed_only_when_the_download_is_the_right_one()
+    {
+        var memory = new MemoryStream();
+        using (var zip = new System.IO.Compression.ZipArchive(memory, System.IO.Compression.ZipArchiveMode.Create, true))
+            foreach (var name in new[] { "x/bin/ffmpeg.exe", "x/LICENSE", "x/README.txt" })
+                using (var writer = new StreamWriter(zip.CreateEntry(name).Open())) writer.Write(name);
+        var data = memory.ToArray();
+        var hash = Convert.ToHexString(SHA256.HashData(data)).ToLowerInvariant();
+        var folder = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+        Task Install(System.Net.Http.HttpMessageHandler site, string expected, CancellationToken stop = default) => FFmpegSetup.InstallAsync(site, expected, folder, new Progress<double>(), stop);
+        try
+        {
+            await Assert.ThrowsAsync<IOException>(() => Install(new FakeSite(data), new string('0', 64)));
+            await Assert.ThrowsAsync<IOException>(() => Install(new FakeSite(data, System.Net.HttpStatusCode.NotFound), hash));
+            await Assert.ThrowsAnyAsync<OperationCanceledException>(() => Install(new FakeSite(data), hash, new CancellationToken(true)));
+            Assert.Empty(Directory.GetFiles(folder)); // nothing is left behind
+            await Install(new FakeSite(data), hash);
+            Assert.Equal(["LICENSE", "README.txt", "ffmpeg.exe"], Directory.GetFiles(folder).Select(Path.GetFileName).Order(StringComparer.Ordinal));
+            Assert.Equal("x/bin/ffmpeg.exe", File.ReadAllText(Path.Combine(folder, "ffmpeg.exe")));
+        }
+        finally { Directory.Delete(folder, true); }
+    }
+
     [Fact]
     public void Full_log_keeps_its_newest_whole_lines()
     {

@@ -28,7 +28,11 @@ Name: desktopicon; Description: "Create a desktop shortcut"
 
 [InstallDelete]
 Type: filesandordirs; Name: "{app}\OpenRGB"
+
+[UninstallDelete]
+; Downloaded by the program. An update keeps it.
 Type: filesandordirs; Name: "{app}\ffmpeg"
+Type: filesandordirs; Name: "{localappdata}\LConnectClone\ffmpeg"
 
 [Files]
 Source: "..\publish\*"; DestDir: "{app}"; Excludes: "*.pdb"; Flags: ignoreversion recursesubdirs

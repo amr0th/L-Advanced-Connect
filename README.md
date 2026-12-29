@@ -38,7 +38,8 @@ os ícones e os textos são próprios. Não inclui ficheiros da Lian Li.
 
 GIF animados e vídeos são convertidos com `ffmpeg` e tocam em ciclo nos dois ecrãs (por testar no ecrã real).
 
-`installer\build.ps1` cria `installer\output\L-Connect-Advanced-Setup.exe` (Inno Setup 6; traz o .NET, o OpenRGB e o ffmpeg).
+`installer\build.ps1` cria `installer\output\L-Connect-Advanced-Setup.exe` (Inno Setup 6; traz o .NET e o OpenRGB).
+O ffmpeg não vem incluído: se faltar, o programa pergunta ao abrir (ou em Settings), descarrega a versão 9.1 do gyan.dev, confirma o SHA-256 e instala-a.
 A pasta `components`, ao lado do instalador, é opcional: temas e letras do L-Connect 3 (só para uso próprio) e o driver PawnIO.
 
 O L-Connect 3 já não é preciso. Se estiver instalado, tem de estar fechado, com os seus serviços. Os temas dele são lidos da
@@ -47,8 +48,8 @@ instalação ou da cópia em `%LOCALAPPDATA%\LConnectClone\l-connect`.
 A iluminação usa `vendor\OpenRGB\OpenRGB-HyperX.exe`, copiado para todas as compilações (GPL-2.0), compilado do ramo `hyperx-haste2-origins2-1800` em
 `D:\Projects\OpenRGB`. O nome não pode ser `OpenRGB.exe`, porque o L-Connect 3 fecha os programas com esse nome.
 
-O repositório não inclui `vendor\` (o `ffmpeg.exe` passa os 100 MB), `publish\` nem `installer\output\`. Numa cópia nova é preciso repor
-`vendor\OpenRGB` e `vendor\ffmpeg` antes de compilar; a origem do ffmpeg está em `THIRD-PARTY.txt`.
+O repositório não inclui `vendor\` (binários), `publish\` nem `installer\output\`. Numa cópia nova é preciso repor
+`vendor\OpenRGB` antes de compilar. `vendor\ffmpeg` só serve para o teste de vídeo e é opcional.
 
 As falhas de arranque e as quedas do OpenRGB ficam em `%LOCALAPPDATA%\LConnectClone\log.txt`; o estado do OpenRGB aparece no fundo do menu.
 A interface é em inglês.

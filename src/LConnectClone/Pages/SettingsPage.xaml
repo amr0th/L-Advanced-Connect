@@ -28,6 +28,11 @@
           <StackPanel DockPanel.Dock="Right" Orientation="Horizontal"><RadioButton x:Name="celsius" Content="°C" Width="64" Margin="0,0,8,0" Click="UnitClicked" /><RadioButton x:Name="fahrenheit" Content="°F" Width="64" Click="UnitClicked" /></StackPanel>
           <StackPanel Margin="0,0,24,0"><TextBlock Text="Temperature unit" /><TextBlock Text="Used in every page and on the screens." Style="{StaticResource Hint}" Margin="0,2,0,0" /></StackPanel>
         </DockPanel>
+        <Border Height="1" Background="{StaticResource CardLine}" Margin="0,18" />
+        <DockPanel>
+          <Button x:Name="installFFmpeg" DockPanel.Dock="Right" Content="Install…" VerticalAlignment="Center" AutomationProperties.Name="Install FFmpeg" Click="InstallFFmpegClicked" />
+          <StackPanel Margin="0,0,24,0"><TextBlock Text="FFmpeg" /><TextBlock x:Name="ffmpegState" TextWrapping="Wrap" Style="{StaticResource Hint}" Margin="0,2,0,0" /></StackPanel>
+        </DockPanel>
       </StackPanel>
     </Border>
     <Border Style="{StaticResource CardBox}" Padding="24" Margin="0,16,0,0">

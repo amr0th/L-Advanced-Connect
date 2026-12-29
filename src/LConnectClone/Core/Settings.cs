@@ -51,6 +51,8 @@ public sealed class Settings
     public bool EmergencyMode { get; set; }
     public int EmergencyCpu { get; set; } = 90;
     public int EmergencyGpu { get; set; } = 85;
+    /// <summary>Offer to download ffmpeg at each start while it is missing.</summary>
+    public bool AskForFFmpeg { get; set; } = true;
     /// <summary>Keep log.txt, and the log of OpenRGB from its next start.</summary>
     public bool LogOn { get; set; } = true;
     /// <summary>Largest size of log.txt.</summary>

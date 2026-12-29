@@ -113,9 +113,9 @@ public static class PanelVideo
 {
     private static readonly string Cache = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "LConnectClone", "video");
 
-    /// <summary>The copy the installer brings, or one next to this program, on the PATH, or in the local L-Connect 3 installation.</summary>
+    /// <summary>The copy from <see cref="FFmpegSetup"/>, or one next to this program, on the PATH, or in the local L-Connect 3 installation.</summary>
     public static string? FFmpeg() =>
-        (Environment.GetEnvironmentVariable("PATH") ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries).Prepend(AppContext.BaseDirectory).Prepend(Path.Combine(AppContext.BaseDirectory, "ffmpeg"))
+        (Environment.GetEnvironmentVariable("PATH") ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries).Prepend(FFmpegSetup.UserFolder).Prepend(AppContext.BaseDirectory).Prepend(Path.Combine(AppContext.BaseDirectory, "ffmpeg"))
             .Append(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), @"Lian-Li\L-Connect 3\x64"))
             .Select(folder => Path.Combine(folder.Trim('"'), "ffmpeg.exe")).FirstOrDefault(File.Exists);
 
@@ -190,7 +190,7 @@ public static class PanelVideo
     /// <summary>Writes to a temporary name first, so an interrupted conversion is never taken for a finished one.</summary>
     private static async Task ConvertAsync(string[] arguments, string result, CancellationToken stop)
     {
-        var ffmpeg = FFmpeg() ?? throw new IOException("This video must be converted and ffmpeg.exe was not found. Copy it to this program's folder.");
+        var ffmpeg = FFmpeg() ?? throw new IOException("This video must be converted and FFmpeg is not installed. You can install it in Settings.");
         Directory.CreateDirectory(Cache);
         var temporary = result + $".{Guid.NewGuid():N}.tmp";
         var start = new ProcessStartInfo(ffmpeg) { CreateNoWindow = true, UseShellExecute = false, RedirectStandardError = true };

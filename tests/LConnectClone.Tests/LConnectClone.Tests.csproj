@@ -11,6 +11,8 @@
     <PackageReference Include="xunit" Version="2.9.2" />
     <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
     <ProjectReference Include="..\..\src\LConnectClone\LConnectClone.csproj" />
+    <!-- Optional: without it, the video test is skipped. -->
+    <None Include="..\..\vendor\ffmpeg\ffmpeg.exe" Link="ffmpeg\ffmpeg.exe" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\..\vendor\ffmpeg\ffmpeg.exe')" />
     <None Update="pushjpg_header.bin" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup><Using Include="System.IO" /></ItemGroup>

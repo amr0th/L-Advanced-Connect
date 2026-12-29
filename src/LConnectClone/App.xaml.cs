@@ -70,6 +70,7 @@ public partial class App : Application
         // "--shot <folder>" saves a picture of every page and closes. It never talks to the devices.
         if (e.Args is ["--shot", var folder]) _ = window.SavePagesAsync(folder);
         else { WatchHeat(); _ = StartLightsAsync(); }
+        if (IsNormalRun && Settings.Current.AskForFFmpeg && PanelVideo.FFmpeg() is null) FFmpegWindow.Open();
     }
 
     private static void WatchHeat()

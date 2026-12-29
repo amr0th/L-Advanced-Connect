@@ -11,6 +11,7 @@ public partial class SettingsPage : UserControl
     public SettingsPage()
     {
         InitializeComponent();
+        FFmpegSetup.Installed += () => Dispatcher.BeginInvoke(ShowFFmpeg);
         Loaded += (_, _) =>
         {
             autorun.IsChecked = Settings.RunsAtLogon;
@@ -30,6 +31,7 @@ public partial class SettingsPage : UserControl
             ready = true;
             ShowLimits();
             ShowLogLimits();
+            ShowFFmpeg();
         };
     }
 
@@ -102,6 +104,15 @@ public partial class SettingsPage : UserControl
         logSizeText.Text = $"Largest file: {Settings.Current.LogKilobytes} KB";
         logLinesText.Text = $"Most lines in 10 minutes: {Settings.Current.LogLines}";
     }
+
+    private void ShowFFmpeg()
+    {
+        var path = PanelVideo.FFmpeg();
+        installFFmpeg.Visibility = path is null ? Visibility.Visible : Visibility.Collapsed;
+        ffmpegState.Text = path is null ? "Not installed. The screens need it to play videos, animated GIFs and some themes." : "Installed: " + path;
+    }
+
+    private void InstallFFmpegClicked(object sender, RoutedEventArgs e) => FFmpegWindow.Open();
 
     private void TestClicked(object sender, RoutedEventArgs e) => App.Alarm.Test(DateTime.Now);
 }

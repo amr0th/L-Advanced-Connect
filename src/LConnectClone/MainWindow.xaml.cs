@@ -196,6 +196,10 @@ public partial class MainWindow : Window
                 SavePicture(Path.Combine(folder, $"{i}-temas-verticais.png"));
             }
         }
+        var question = new FFmpegWindow { ShowActivated = false };
+        question.Show();
+        await Task.Delay(300);
+        SavePicture(Path.Combine(folder, "ffmpeg.png"), (FrameworkElement)question.Content);
         App.CloseCompletely();
     }
 
