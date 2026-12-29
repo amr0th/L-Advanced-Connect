@@ -1,0 +1,12 @@
+<UserControl x:Class="LConnectClone.Pages.WirelessPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <DockPanel Margin="32,4,32,28">
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,20">
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+        <Button x:Name="open" Content="Connect" Style="{StaticResource PrimaryButton}" Click="OpenClicked" />
+        <Button x:Name="close" Content="Disconnect" Margin="10,0,0,0" IsEnabled="False" Click="CloseClicked" />
+      </StackPanel>
+      <StackPanel Margin="0,0,24,0"><TextBlock Text="L-Wireless" Style="{StaticResource PageTitle}" /><TextBlock x:Name="state" Style="{StaticResource Hint}" Margin="0,4,0,0" /></StackPanel>
+    </DockPanel>
+    <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="list" /></ScrollViewer>
+  </DockPanel>
+</UserControl>

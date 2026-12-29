@@ -1,0 +1,77 @@
+; Built by installer\build.ps1
+#define AppVersion GetVersionNumbersString("..\publish\LConnectClone.exe")
+[Setup]
+AppId={{6C0E3B0B-7F0D-4B0E-9C0E-3A5C7C0F2A41}
+AppName=L-Connect Advanced
+AppVersion={#AppVersion}
+AppVerName=L-Connect Advanced
+AppPublisher=Ricardo Henriques
+DefaultDirName={autopf}\L-Connect Advanced
+DisableProgramGroupPage=yes
+PrivilegesRequired=admin
+PrivilegesRequiredOverridesAllowed=commandline
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
+MinVersion=10.0.17763
+SetupIconFile=..\src\LConnectClone\app.ico
+UninstallDisplayIcon={app}\LConnectClone.exe
+OutputDir=output
+OutputBaseFilename=L-Connect-Advanced-Setup
+Compression=lzma2/max
+SolidCompression=yes
+WizardStyle=modern
+CloseApplications=force
+RestartApplications=no
+
+[Tasks]
+Name: desktopicon; Description: "Create a desktop shortcut"
+
+[InstallDelete]
+Type: filesandordirs; Name: "{app}\OpenRGB"
+Type: filesandordirs; Name: "{app}\ffmpeg"
+
+[Files]
+Source: "..\publish\*"; DestDir: "{app}"; Excludes: "*.pdb"; Flags: ignoreversion recursesubdirs
+Source: "..\THIRD-PARTY.txt"; DestDir: "{app}"; Flags: ignoreversion
+; Optional folder next to the installer. Files the user already has are kept, also when the program is removed.
+Source: "{src}\components\themes\*"; DestDir: "{localappdata}\LConnectClone\l-connect"; Flags: external skipifsourcedoesntexist recursesubdirs createallsubdirs onlyifdoesntexist uninsneveruninstall
+Source: "{src}\components\fonts\*"; DestDir: "{localappdata}\LConnectClone\fonts"; Flags: external skipifsourcedoesntexist onlyifdoesntexist uninsneveruninstall
+
+[Icons]
+Name: "{autoprograms}\L-Connect Advanced"; Filename: "{app}\LConnectClone.exe"
+Name: "{autodesktop}\L-Connect Advanced"; Filename: "{app}\LConnectClone.exe"; Tasks: desktopicon
+
+[Run]
+Filename: "{src}\components\PawnIO_setup.exe"; Parameters: "-install -silent"; StatusMsg: "Installing the PawnIO driver..."; Check: InstallsPawnIO
+Filename: "{app}\LConnectClone.exe"; Description: "Open L-Connect Advanced"; Flags: nowait postinstall skipifsilent runascurrentuser
+
+[UninstallRun]
+Filename: "{sys}\schtasks.exe"; Parameters: "/Delete /F /TN ""L-Connect Advanced"""; Flags: runhidden; RunOnceId: "LogonTask"
+
+[Registry]
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueName: "LConnectClone"; Flags: uninsdeletevalue dontcreatekey
+
+[Code]
+// The program can be hidden in the tray, and its files cannot be deleted while it runs.
+function InitializeUninstall: Boolean;
+begin
+  Result := True;
+  while Result and CheckForMutexes('Local\LConnectClone.Running') do
+    Result := not UninstallSilent and (MsgBox('L-Connect Advanced is running. Right-click its icon next to the clock and choose "Close completely", then try again.', mbError, MB_RETRYCANCEL) = IDRETRY);
+end;
+
+function MissesPawnIO: Boolean;
+begin
+  Result := not RegKeyExists(HKLM, 'SYSTEM\CurrentControlSet\Services\PawnIO');
+end;
+
+function InstallsPawnIO: Boolean;
+begin
+  Result := IsAdminInstallMode and MissesPawnIO and FileExists(ExpandConstant('{src}\components\PawnIO_setup.exe'));
+end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+begin
+  if (CurStep = ssPostInstall) and not WizardSilent and MissesPawnIO and not InstallsPawnIO then
+    MsgBox('The PawnIO driver is not installed. Without it, the processor sensors and the memory lights are not available.' + #13#10#13#10 + 'You can get it at https://pawnio.eu', mbInformation, MB_OK);
+end;

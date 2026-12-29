@@ -1,0 +1,23 @@
+L-Connect Advanced uses these separate programs and libraries:
+
+OpenRGB (folder OpenRGB), GPL-2.0-or-later. https://gitlab.com/CalcProgrammer1/OpenRGB
+  Built from the branch hyperx-haste2-origins2-1800, which adds two HyperX devices. If you pass this
+  installer on to other people, you must also offer them the source of that branch.
+FFmpeg 9.1 essentials (folder ffmpeg), GPL-3.0-or-later, built by gyan.dev. https://ffmpeg.org, https://www.gyan.dev/ffmpeg/builds/
+  The same duty applies: whoever passes it on must offer its source.
+LibreHardwareMonitor, MPL-2.0. https://github.com/LibreHardwareMonitor/LibreHardwareMonitor
+.NET, MIT. https://github.com/dotnet
+
+Themes, pictures and fonts of L-Connect 3 belong to Lian Li and are not included.
+
+lian-li-linux, MIT, Copyright (c) 2026 sgtaziz. https://github.com/sgtaziz/lian-li-linux
+  The pump speeds and commands (Core/Pump.cs), the rules for fan speeds (Core/Cooling.cs) and the places of the lights in the preview (Core/LightLayout.cs) follow it.
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation
+  files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy,
+  modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software
+  is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be
+  included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+  EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+  NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+  WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+  OTHER DEALINGS IN THE SOFTWARE.
