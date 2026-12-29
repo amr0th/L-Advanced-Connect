@@ -15,13 +15,21 @@ public partial class FanProfilePage : UserControl
         for (var i = 0; i < Profiles.Count; i++)
         {
             var index = i;
-            var button = new RadioButton { Content = Profiles[i].Name, GroupName = "profile", Margin = new Thickness(0, 0, 0, 8), IsChecked = i == 0 };
+            var button = new RadioButton { Content = Profiles[i].Name, GroupName = "profile", Margin = new Thickness(0, 0, 0, 8), };
             button.Checked += (_, _) => Select(index);
             profiles.Children.Add(button);
         }
         chart.Edited += () => { Settings.Current.Save(); Refresh(); };
-        Loaded += (_, _) => { Select(selected); App.Status.Updated += OnUpdated; };
+        Loaded += (_, _) => { ShowProfileInUse(); App.Status.Updated += OnUpdated; };
         Unloaded += (_, _) => App.Status.Updated -= OnUpdated;
+    }
+
+    /// <summary>The page opens at the profile that most fans use.</summary>
+    private void ShowProfileInUse()
+    {
+        var used = Settings.Current.WirelessProfiles.Values.GroupBy(name => name).OrderByDescending(g => g.Count()).Select(g => Profiles.FindIndex(p => p.Name == g.Key)).FirstOrDefault(i => i >= 0, selected);
+        if (used < profiles.Children.Count) ((RadioButton)profiles.Children[used]).IsChecked = true;
+        Select(used); // also when it was selected already
     }
 
     private void OnUpdated(Reading _) => Dispatcher.BeginInvoke(Refresh);

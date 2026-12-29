@@ -35,6 +35,7 @@ public partial class MainWindow : Window
         });
         App.Status.Updated += _ => Dispatcher.BeginInvoke(() => ShowAlarm(App.Alarm.IsActive ? App.Alarm.Reason : null));
         SourceInitialized += (_, _) => HwndSource.FromHwnd(new WindowInteropHelper(this).Handle)!.AddHook(KeepTaskbar);
+        SourceInitialized += (_, _) => HwndSource.FromHwnd(new WindowInteropHelper(this).Handle)!.AddHook(KeepSize);
     }
 
     /// <summary>Like the original, product entries only appear when the product is connected.</summary>
@@ -126,6 +127,51 @@ public partial class MainWindow : Window
     private static extern IntPtr MonitorFromWindow(IntPtr window, int flags);
     [DllImport("user32.dll")]
     private static extern bool GetMonitorInfo(IntPtr monitor, ref MonitorInfo info);
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct WindowPosition { public IntPtr Window, After; public int X, Y, Width, Height, Flags; }
+    [DllImport("user32.dll")]
+    private static extern bool IsIconic(IntPtr window);
+    [DllImport("user32.dll")]
+    private static extern bool GetWindowRect(IntPtr window, out Rectangle place);
+    [DllImport("user32.dll")]
+    private static extern bool SetWindowPos(IntPtr window, IntPtr after, int x, int y, int width, int height, int flags);
+
+    private Size lastGood;
+    private long lastRepair;
+    private int repairs;
+
+    /// <summary>Window managers such as Seelen UI can make the window smaller than its minimum, and then the pages are cut off.</summary>
+    private IntPtr KeepSize(IntPtr window, int message, IntPtr wide, IntPtr data, ref bool handled)
+    {
+        if (message != 0x0047) return IntPtr.Zero; // WM_WINDOWPOSCHANGED
+        var place = Marshal.PtrToStructure<WindowPosition>(data);
+        if ((place.Flags & 1) != 0 || IsIconic(window)) return IntPtr.Zero; // SWP_NOSIZE
+        var scale = VisualTreeHelper.GetDpi(this);
+        if (place.Width >= MinWidth * scale.DpiScaleX - 1 && place.Height >= MinHeight * scale.DpiScaleY - 1)
+        {
+            if (WindowState == WindowState.Normal) lastGood = new(place.Width / scale.DpiScaleX, place.Height / scale.DpiScaleY);
+        }
+        else Dispatcher.BeginInvoke(() => RepairSize(window));
+        return IntPtr.Zero;
+    }
+
+    private void RepairSize(IntPtr window)
+    {
+        var scale = VisualTreeHelper.GetDpi(this);
+        var info = new MonitorInfo { Size = Marshal.SizeOf<MonitorInfo>() };
+        if (App.IsClosing || IsIconic(window) || !GetWindowRect(window, out var now) || !GetMonitorInfo(MonitorFromWindow(window, 2), ref info)) return;
+        if (now.Right - now.Left >= MinWidth * scale.DpiScaleX - 1 && now.Bottom - now.Top >= MinHeight * scale.DpiScaleY - 1) return;
+        // Another program that insists wins, or both would move the window for ever.
+        if (Environment.TickCount64 - lastRepair > 10_000) repairs = 0;
+        if (++repairs > 5) return;
+        lastRepair = Environment.TickCount64;
+        var good = lastGood.Width > 0 ? lastGood : new Size(1320, 860);
+        var work = info.Work;
+        int width = Math.Min((int)(good.Width * scale.DpiScaleX), work.Right - work.Left), height = Math.Min((int)(good.Height * scale.DpiScaleY), work.Bottom - work.Top);
+        int x = Math.Clamp((now.Left + now.Right - width) / 2, work.Left, work.Right - width), y = Math.Clamp((now.Top + now.Bottom - height) / 2, work.Top, work.Bottom - height);
+        SetWindowPos(window, IntPtr.Zero, x, y, width, height, 0x14); // SWP_NOZORDER | SWP_NOACTIVATE
+    }
 
     /// <summary>A window without a frame would cover the taskbar when maximized.</summary>
     private static IntPtr KeepTaskbar(IntPtr window, int message, IntPtr wide, IntPtr data, ref bool handled)
