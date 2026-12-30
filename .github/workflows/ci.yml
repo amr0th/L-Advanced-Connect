@@ -1,0 +1,62 @@
+name: CI
+
+# Tests run on every push to main and every pull request.
+# "Run workflow" in the Actions tab also builds the installer, from any branch.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet test tests/LConnectClone.Tests -c Release --nologo --logger trx --results-directory results
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: test-results
+          path: results
+          if-no-files-found: ignore
+
+  installer:
+    name: Installer
+    if: github.event_name == 'workflow_dispatch'
+    needs: test
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 8.0.x
+      - name: Get OpenRGB
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download vendor-openrgb --pattern OpenRGB.zip --dir $env:RUNNER_TEMP
+          if ($LASTEXITCODE) { throw 'The release "vendor-openrgb" with OpenRGB.zip is missing. See README.md.' }
+          ./installer/restore-openrgb.ps1 "$env:RUNNER_TEMP/OpenRGB.zip"
+      - name: Build
+        run: ./installer/build.ps1
+      - uses: actions/upload-artifact@v7
+        with:
+          name: L-Connect-Advanced-Setup-${{ github.run_number }}
+          path: installer/output/L-Connect-Advanced-Setup.exe
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30

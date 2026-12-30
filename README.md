@@ -45,11 +45,20 @@ A pasta `components`, ao lado do instalador, é opcional: temas e letras do L-Co
 O L-Connect 3 já não é preciso. Se estiver instalado, tem de estar fechado, com os seus serviços. Os temas dele são lidos da
 instalação ou da cópia em `%LOCALAPPDATA%\LConnectClone\l-connect`.
 
-A iluminação usa `vendor\OpenRGB\OpenRGB-HyperX.exe`, copiado para todas as compilações (GPL-2.0), compilado do ramo `hyperx-haste2-origins2-1800` em
-`D:\Projects\OpenRGB`. O nome não pode ser `OpenRGB.exe`, porque o L-Connect 3 fecha os programas com esse nome.
+A iluminação usa `vendor\OpenRGB\OpenRGB-HyperX.exe`, copiado para todas as compilações (GPL-2.0), compilado a partir do repositório original,
+https://gitlab.com/CalcProgrammer1/OpenRGB, com suporte acrescentado para dois dispositivos HyperX. O código alterado está em https://github.com/amr0th/OpenRGB (ramo `main`; cópia local em `D:\Projects\OpenRGB`). O nome não pode ser `OpenRGB.exe`, porque o L-Connect 3 fecha os programas com esse nome.
 
 O repositório não inclui `vendor\` (binários), `publish\` nem `installer\output\`. Numa cópia nova é preciso repor
 `vendor\OpenRGB` antes de compilar. `vendor\ffmpeg` só serve para o teste de vídeo e é opcional.
+
+## GitHub Actions
+
+`.github/workflows/ci.yml` corre os testes em cada push para `main` e em cada pull request. Para gerar o instalador:
+Actions > CI > Run workflow, e escolher o ramo. O instalador fica nos artefactos dessa execução durante 30 dias.
+
+O OpenRGB vem da release `vendor-openrgb` deste repositório, no ficheiro `OpenRGB.zip` (o conteúdo de `vendor\OpenRGB`).
+O SHA-256 tem de ser o de `installer\openrgb.sha256`; ao trocar o ZIP, atualizar os dois. Numa cópia nova,
+`installer\restore-openrgb.ps1 <OpenRGB.zip>` repõe a pasta. O teste de vídeo não verifica nada se o runner não tiver `ffmpeg`.
 
 As falhas de arranque e as quedas do OpenRGB ficam em `%LOCALAPPDATA%\LConnectClone\log.txt`; o estado do OpenRGB aparece no fundo do menu.
 A interface é em inglês.
