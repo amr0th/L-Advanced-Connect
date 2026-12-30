@@ -47,10 +47,11 @@ jobs:
       - name: Get OpenRGB
         env:
           GH_TOKEN: ${{ github.token }}
+          OPENRGB_RELEASE: hyperx-2026.12.30-fc6d3c1 # with another release, change installer/openrgb.sha256 too
         run: |
-          gh release download vendor-openrgb --pattern OpenRGB.zip --dir $env:RUNNER_TEMP
-          if ($LASTEXITCODE) { throw 'The release "vendor-openrgb" with OpenRGB.zip is missing. See README.md.' }
-          ./installer/restore-openrgb.ps1 "$env:RUNNER_TEMP/OpenRGB.zip"
+          gh release download $env:OPENRGB_RELEASE --repo amr0th/OpenRGB --pattern OpenRGB.win.amd64.zip --dir $env:RUNNER_TEMP
+          if ($LASTEXITCODE) { throw "OpenRGB.win.amd64.zip was not found in the release $env:OPENRGB_RELEASE of amr0th/OpenRGB" }
+          ./installer/restore-openrgb.ps1 "$env:RUNNER_TEMP/OpenRGB.win.amd64.zip"
       - name: Build
         run: ./installer/build.ps1
       - uses: actions/upload-artifact@v7

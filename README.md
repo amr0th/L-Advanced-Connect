@@ -56,9 +56,9 @@ O repositório não inclui `vendor\` (binários), `publish\` nem `installer\outp
 `.github/workflows/ci.yml` corre os testes em cada push para `main` e em cada pull request. Para gerar o instalador:
 Actions > CI > Run workflow, e escolher o ramo. O instalador fica nos artefactos dessa execução durante 30 dias.
 
-O OpenRGB vem da release `vendor-openrgb` deste repositório, no ficheiro `OpenRGB.zip` (o conteúdo de `vendor\OpenRGB`).
-O SHA-256 tem de ser o de `installer\openrgb.sha256`; ao trocar o ZIP, atualizar os dois. Numa cópia nova,
-`installer\restore-openrgb.ps1 <OpenRGB.zip>` repõe a pasta. O teste de vídeo não verifica nada se o runner não tiver `ffmpeg`.
+O OpenRGB vem do ficheiro `OpenRGB.win.amd64.zip` de uma release de https://github.com/amr0th/OpenRGB/releases.
+Para mudar de release, atualizar `OPENRGB_RELEASE` no `ci.yml` e o SHA-256 em `installer\openrgb.sha256`. Numa cópia nova,
+`installer\restore-openrgb.ps1 <OpenRGB.win.amd64.zip>` repõe `vendor\OpenRGB`. O teste de vídeo não verifica nada se o runner não tiver `ffmpeg`.
 
 As falhas de arranque e as quedas do OpenRGB ficam em `%LOCALAPPDATA%\LConnectClone\log.txt`; o estado do OpenRGB aparece no fundo do menu.
 A interface é em inglês.
