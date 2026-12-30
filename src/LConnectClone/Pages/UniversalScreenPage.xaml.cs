@@ -49,7 +49,7 @@ public partial class UniversalScreenPage : UserControl
         gallery.ItemsSource = listed;
         brightness.Value = options.Brightness;
         brightnessText.Text = $"{brightness.Value:F0}%";
-        _ = LoadPictureAsync(options.Image);
+        _ = LoadSavedPictureAsync();
         state.Text = "Close L-Connect 3 and its services before using the screen: only one program can open it at a time.";
         // Keeps running on other pages while the screen is live.
         timer.Tick += async (_, _) => { await ResumeAsync(); if (live || IsVisible) await RefreshAsync(); };
@@ -344,6 +344,12 @@ public partial class UniversalScreenPage : UserControl
         if (picture.IsChecked == true) StartMovie(clip);
         picture.IsChecked = true;
         await RefreshAsync();
+    }
+
+    /// <summary>The page may already show the picture source when the saved GIF is ready, so its preview starts here.</summary>
+    private async Task LoadSavedPictureAsync()
+    {
+        if (await LoadPictureAsync(options.Image) && picture.IsChecked == true) StartMovie(clip);
     }
 
     private async Task<bool> LoadPictureAsync(string? path)
