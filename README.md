@@ -64,3 +64,8 @@ Para usar a mais recente, `installer\update-openrgb.ps1` (ou `-Release <tag>` pa
 
 As falhas de arranque e as quedas do OpenRGB ficam em `%LOCALAPPDATA%\L-Advanced-Connect\log.txt`; o estado do OpenRGB aparece no fundo do menu.
 A interface é em inglês.
+
+## Licença
+
+O código deste repositório tem a licença MIT (ver [LICENSE](LICENSE)). O OpenRGB, o FFmpeg e as bibliotecas mantêm as suas próprias
+licenças, indicadas em [THIRD-PARTY.txt](THIRD-PARTY.txt).
