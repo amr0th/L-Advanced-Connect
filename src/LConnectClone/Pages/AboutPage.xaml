@@ -10,7 +10,7 @@
           <TextBlock Text="Author" Style="{StaticResource Hint}" />
           <TextBlock Text="Ricardo Henriques" FontWeight="SemiBold" Foreground="White" Margin="0,2,0,14" />
           <TextBlock Text="Contact" Style="{StaticResource Hint}" />
-          <TextBlock Margin="0,2,0,0"><Hyperlink NavigateUri="https://github.com/amr0th/LConnectClone/issues" Foreground="{StaticResource Cerulean}" RequestNavigate="OpenLink">github.com/amr0th/LConnectClone</Hyperlink></TextBlock>
+          <TextBlock Margin="0,2,0,0"><Hyperlink NavigateUri="https://github.com/amr0th/L-Advanced-Connect/issues" Foreground="{StaticResource Cerulean}" RequestNavigate="OpenLink">github.com/amr0th/L-Advanced-Connect</Hyperlink></TextBlock>
         </StackPanel>
       </Border>
       <Border Style="{StaticResource CardBox}" Padding="24" Margin="0,16,0,0">
