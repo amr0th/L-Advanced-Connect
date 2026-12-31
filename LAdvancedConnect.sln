@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{90FB62B1-5167-4FCA-A0CC-B31CEC8E65A8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LAdvancedConnect", "src\LAdvancedConnect\LAdvancedConnect.csproj", "{7FCAC6E5-2D12-4C65-8936-78D5559347F3}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{14C113C7-CBF7-4716-B525-F5C0C7FF1813}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LAdvancedConnect.Tests", "tests\LAdvancedConnect.Tests\LAdvancedConnect.Tests.csproj", "{B09CD04E-23BD-4246-ABD7-405A63235AF7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7FCAC6E5-2D12-4C65-8936-78D5559347F3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7FCAC6E5-2D12-4C65-8936-78D5559347F3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7FCAC6E5-2D12-4C65-8936-78D5559347F3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7FCAC6E5-2D12-4C65-8936-78D5559347F3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B09CD04E-23BD-4246-ABD7-405A63235AF7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B09CD04E-23BD-4246-ABD7-405A63235AF7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B09CD04E-23BD-4246-ABD7-405A63235AF7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B09CD04E-23BD-4246-ABD7-405A63235AF7}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{7FCAC6E5-2D12-4C65-8936-78D5559347F3} = {90FB62B1-5167-4FCA-A0CC-B31CEC8E65A8}
+		{B09CD04E-23BD-4246-ABD7-405A63235AF7} = {14C113C7-CBF7-4716-B525-F5C0C7FF1813}
+	EndGlobalSection
+EndGlobal

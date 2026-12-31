@@ -1,17 +1,15 @@
 # L-Advanced-Connect
 
-(pasta e ficheiro executável: `LConnectClone`)
-
 Clone do L-Connect 3 em WPF/.NET 8. A disposição, as medidas e o protocolo foram estudados com o REA; o código,
 os ícones e os textos são próprios. Não inclui ficheiros da Lian Li.
 
-    dotnet build LConnectClone.sln
-    dotnet test tests\LConnectClone.Tests
-    dotnet publish src\LConnectClone -c Release -o dist
+    dotnet build LAdvancedConnect.sln
+    dotnet test tests\LAdvancedConnect.Tests
+    dotnet publish src\LAdvancedConnect -c Release -o dist
 
-`LConnectClone.exe --no-prompt` abre normalmente sem pedir administrador. Só corre uma cópia: a segunda mostra a janela da primeira.
+`L-Advanced-Connect.exe --no-prompt` abre normalmente sem pedir administrador. Só corre uma cópia: a segunda mostra a janela da primeira.
 
-`LConnectClone.exe --shot <pasta>` guarda uma imagem de cada página sem falar com os dispositivos.
+`L-Advanced-Connect.exe --shot <pasta>` guarda uma imagem de cada página sem falar com os dispositivos.
 
 | Parte | Estado |
 |---|---|
@@ -43,7 +41,7 @@ O ffmpeg não vem incluído: se faltar, o programa pergunta ao abrir (ou em Sett
 A pasta `components`, ao lado do instalador, é opcional: temas e letras do L-Connect 3 (só para uso próprio) e o driver PawnIO.
 
 O L-Connect 3 já não é preciso. Se estiver instalado, tem de estar fechado, com os seus serviços. Os temas dele são lidos da
-instalação ou da cópia em `%LOCALAPPDATA%\LConnectClone\l-connect`.
+instalação ou da cópia em `%LOCALAPPDATA%\L-Advanced-Connect\l-connect`.
 
 A iluminação usa `vendor\OpenRGB\OpenRGB-HyperX.exe`, copiado para todas as compilações (GPL-2.0), compilado a partir do repositório original,
 https://gitlab.com/CalcProgrammer1/OpenRGB, com suporte acrescentado para dois dispositivos HyperX. O código alterado está em https://github.com/amr0th/OpenRGB (ramo `main`; cópia local em `D:\Projects\OpenRGB`). O nome não pode ser `OpenRGB.exe`, porque o L-Connect 3 fecha os programas com esse nome.
@@ -60,5 +58,5 @@ O OpenRGB vem do ficheiro `OpenRGB.win.amd64.zip` de uma release de https://gith
 Para mudar de release, atualizar `OPENRGB_RELEASE` no `ci.yml` e o SHA-256 em `installer\openrgb.sha256`. Numa cópia nova,
 `installer\restore-openrgb.ps1 <OpenRGB.win.amd64.zip>` repõe `vendor\OpenRGB`. O teste de vídeo não verifica nada se o runner não tiver `ffmpeg`.
 
-As falhas de arranque e as quedas do OpenRGB ficam em `%LOCALAPPDATA%\LConnectClone\log.txt`; o estado do OpenRGB aparece no fundo do menu.
+As falhas de arranque e as quedas do OpenRGB ficam em `%LOCALAPPDATA%\L-Advanced-Connect\log.txt`; o estado do OpenRGB aparece no fundo do menu.
 A interface é em inglês.

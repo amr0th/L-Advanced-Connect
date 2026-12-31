@@ -1,0 +1,81 @@
+<UserControl x:Class="LAdvancedConnect.Pages.UniversalScreenPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid Margin="32,4,32,28">
+    <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition MinHeight="0" /></Grid.RowDefinitions>
+    <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="16" /><ColumnDefinition Width="270" /></Grid.ColumnDefinitions>
+    <DockPanel Grid.ColumnSpan="3" Margin="0,0,0,20">
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+        <Button x:Name="apply" Content="Apply to screen" Style="{StaticResource PrimaryButton}" Click="ApplyClicked" />
+        <Button x:Name="release" Content="Stop" Margin="10,0,0,0" IsEnabled="False" Click="StopClicked" />
+      </StackPanel>
+      <StackPanel Margin="0,0,24,0"><TextBlock x:Name="title" Style="{StaticResource PageTitle}" /><TextBlock x:Name="state" Style="{StaticResource Hint}" Margin="0,4,0,0" /></StackPanel>
+    </DockPanel>
+    <Border Grid.Row="1" Style="{StaticResource CardBox}" Height="216">
+      <Viewbox Stretch="Uniform" StretchDirection="Both">
+        <Border x:Name="glass" Width="640" Height="180" Background="Black" BorderBrush="{StaticResource ProgressTrack}" BorderThickness="3" CornerRadius="12" Padding="14">
+          <Grid x:Name="picturesArea">
+            <MediaElement x:Name="movie" LoadedBehavior="Manual" UnloadedBehavior="Manual" IsMuted="True" Stretch="Uniform" MediaOpened="MovieOpened" MediaEnded="MovieEnded" MediaFailed="MovieFailed" />
+            <Image x:Name="preview" Stretch="Uniform" />
+          </Grid>
+        </Border>
+      </Viewbox>
+    </Border>
+    <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource CardBox}">
+      <DockPanel LastChildFill="False">
+        <TextBlock DockPanel.Dock="Top" Text="Display" Style="{StaticResource Heading}" Margin="0,0,0,8" />
+        <DockPanel DockPanel.Dock="Top"><TextBlock x:Name="brightnessText" DockPanel.Dock="Right" Foreground="White" FontWeight="SemiBold" /><TextBlock Text="Brightness" /></DockPanel>
+        <Slider x:Name="brightness" DockPanel.Dock="Top" Margin="0,2,0,6" Minimum="0" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True" SmallChange="5" ValueChanged="BrightnessChanged" />
+        <Button x:Name="rotate" DockPanel.Dock="Top" Content="Rotate 180°" Click="RotateClicked" />
+        <StackPanel x:Name="cooler" DockPanel.Dock="Bottom" Visibility="Collapsed">
+          <DockPanel><TextBlock x:Name="pump" DockPanel.Dock="Right" Foreground="White" FontWeight="SemiBold" /><TextBlock Text="Pump" Foreground="{StaticResource Muted}" /></DockPanel>
+          <DockPanel Margin="0,6,0,0"><TextBlock x:Name="coolerFans" DockPanel.Dock="Right" Foreground="White" FontWeight="SemiBold" /><TextBlock Text="Fans" Foreground="{StaticResource Muted}" /></DockPanel>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+    <Border x:Name="contentCard" Grid.Row="2" Grid.ColumnSpan="3" Style="{StaticResource CardBox}" Margin="0,16,0,0" VerticalAlignment="Top">
+      <DockPanel>
+       <DockPanel DockPanel.Dock="Top">
+        <TextBlock DockPanel.Dock="Top" Text="Screen content" Style="{StaticResource Heading}" Margin="0,0,0,14" />
+        <StackPanel x:Name="pictureTools" DockPanel.Dock="Right" Orientation="Horizontal" Visibility="Collapsed"><Button Content="Choose picture or GIF…" Click="ChooseClicked" /></StackPanel>
+        <StackPanel x:Name="themeTools" DockPanel.Dock="Right" Orientation="Horizontal" Visibility="Collapsed">
+          <Button x:Name="remove" Content="Delete theme" Margin="0,0,10,0" Visibility="Collapsed" Click="RemoveClicked" />
+          <Button Content="Import theme…" Click="ImportClicked" ToolTip="Theme exported by L-Connect 3 (.zip)" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal">
+          <RadioButton x:Name="sensors" Content="Sensors" Width="110" Margin="0,0,8,0" IsChecked="True" Checked="SourceChanged" />
+          <RadioButton x:Name="clock" Content="Clock" Width="110" Margin="0,0,8,0" Checked="SourceChanged" />
+          <RadioButton x:Name="themes" Content="Themes" Width="110" Margin="0,0,8,0" Checked="SourceChanged" />
+          <RadioButton x:Name="picture" Content="Picture" Width="110" Checked="SourceChanged" />
+        </StackPanel>
+       </DockPanel>
+       <StackPanel x:Name="filters" DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,14,0,0" Visibility="Collapsed">
+         <TextBlock Text="Show" Style="{StaticResource Hint}" VerticalAlignment="Center" Margin="0,0,14,0" />
+         <RadioButton x:Name="filterAll" Content="All" Width="70" Height="32" FontSize="13" Margin="0,0,8,0" IsChecked="True" GroupName="shape" Checked="FilterChanged" />
+         <RadioButton x:Name="filterLandscape" Content="Landscape" Width="100" Height="32" FontSize="13" Margin="0,0,8,0" GroupName="shape" Checked="FilterChanged" />
+         <RadioButton x:Name="filterPortrait" Content="Portrait" Width="100" Height="32" FontSize="13" GroupName="shape" Checked="FilterChanged" />
+       </StackPanel>
+       <ListBox x:Name="gallery" Margin="0,16,-10,0" Background="Transparent" BorderThickness="0" Visibility="Collapsed" SelectionChanged="ThemeChanged" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+         <ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ListBox.ItemsPanel>
+         <ListBox.ItemContainerStyle>
+           <Style TargetType="ListBoxItem">
+             <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
+               <Border x:Name="frame" BorderBrush="Transparent" BorderThickness="2" CornerRadius="10" Padding="8" Margin="0,0,8,8" Background="Transparent" Cursor="Hand"><ContentPresenter /></Border>
+               <ControlTemplate.Triggers>
+                 <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="frame" Property="BorderBrush" Value="{StaticResource Line}" /></Trigger>
+                 <Trigger Property="IsSelected" Value="True"><Setter TargetName="frame" Property="BorderBrush" Value="{StaticResource Cerulean}" /></Trigger>
+               </ControlTemplate.Triggers>
+             </ControlTemplate></Setter.Value></Setter>
+           </Style>
+         </ListBox.ItemContainerStyle>
+         <ListBox.ItemTemplate>
+           <DataTemplate>
+             <StackPanel Width="164" ToolTip="{Binding Theme.Name}">
+               <Image Source="{Binding Picture}" Height="84" Stretch="Uniform" />
+               <TextBlock Text="{Binding Theme.Name}" FontSize="13" TextTrimming="CharacterEllipsis" HorizontalAlignment="Center" Margin="0,8,0,0" />
+             </StackPanel>
+           </DataTemplate>
+         </ListBox.ItemTemplate>
+       </ListBox>
+      </DockPanel>
+    </Border>
+  </Grid>
+</UserControl>

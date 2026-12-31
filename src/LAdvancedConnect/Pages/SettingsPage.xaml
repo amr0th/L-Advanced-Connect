@@ -1,0 +1,69 @@
+<UserControl x:Class="LAdvancedConnect.Pages.SettingsPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+  <StackPanel Margin="32,4,32,28">
+    <TextBlock Text="Settings" Style="{StaticResource PageTitle}" Margin="0,0,0,20" />
+    <Border Style="{StaticResource CardBox}" Padding="24">
+      <StackPanel>
+        <DockPanel>
+          <CheckBox x:Name="autorun" DockPanel.Dock="Right" VerticalAlignment="Center" AutomationProperties.Name="Start with Windows" Click="AutorunClicked" />
+          <StackPanel Margin="0,0,24,0"><TextBlock Text="Start with Windows" /><TextBlock Text="Opens the program when you sign in." Style="{StaticResource Hint}" Margin="0,2,0,0" /></StackPanel>
+        </DockPanel>
+        <Border Height="1" Background="{StaticResource CardLine}" Margin="0,18" />
+        <DockPanel>
+          <CheckBox x:Name="startMinimized" DockPanel.Dock="Right" VerticalAlignment="Center" AutomationProperties.Name="Start minimized" Click="StartMinimizedClicked" />
+          <StackPanel Margin="0,0,24,0"><TextBlock Text="Start minimized" /><TextBlock Text="Opens in the tray if you keep it running there, or else on the taskbar. Open the program again to see the window." TextWrapping="Wrap" Style="{StaticResource Hint}" Margin="0,2,0,0" /></StackPanel>
+        </DockPanel>
+        <Border Height="1" Background="{StaticResource CardLine}" Margin="0,18" />
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal"><RadioButton x:Name="closeAll" Content="Close completely" Width="150" Margin="0,0,8,0" Click="ClosingClicked" /><RadioButton x:Name="keepRunning" Content="Keep running in tray" Width="170" Click="ClosingClicked" /></StackPanel>
+          <StackPanel Margin="0,0,24,0"><TextBlock Text="When I close the window" /><TextBlock Text="In the tray, fans, lights and screens stay on. Right-click the tray icon to close completely, OpenRGB included." Style="{StaticResource Hint}" Margin="0,2,0,0" /></StackPanel>
+        </DockPanel>
+        <Border Height="1" Background="{StaticResource CardLine}" Margin="0,18" />
+        <DockPanel>
+          <CheckBox x:Name="administrator" DockPanel.Dock="Right" VerticalAlignment="Center" AutomationProperties.Name="Run as administrator" Click="AdministratorClicked" />
+          <StackPanel Margin="0,0,24,0"><TextBlock Text="Run as administrator" /><TextBlock Text="Needed for all sensors and for the memory lights." Style="{StaticResource Hint}" Margin="0,2,0,0" /></StackPanel>
+        </DockPanel>
+        <Border Height="1" Background="{StaticResource CardLine}" Margin="0,18" />
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal"><RadioButton x:Name="celsius" Content="°C" Width="64" Margin="0,0,8,0" Click="UnitClicked" /><RadioButton x:Name="fahrenheit" Content="°F" Width="64" Click="UnitClicked" /></StackPanel>
+          <StackPanel Margin="0,0,24,0"><TextBlock Text="Temperature unit" /><TextBlock Text="Used in every page and on the screens." Style="{StaticResource Hint}" Margin="0,2,0,0" /></StackPanel>
+        </DockPanel>
+        <Border Height="1" Background="{StaticResource CardLine}" Margin="0,18" />
+        <DockPanel>
+          <Button x:Name="installFFmpeg" DockPanel.Dock="Right" Content="Install…" VerticalAlignment="Center" AutomationProperties.Name="Install FFmpeg" Click="InstallFFmpegClicked" />
+          <StackPanel Margin="0,0,24,0"><TextBlock Text="FFmpeg" /><TextBlock x:Name="ffmpegState" TextWrapping="Wrap" Style="{StaticResource Hint}" Margin="0,2,0,0" /></StackPanel>
+        </DockPanel>
+      </StackPanel>
+    </Border>
+    <Border Style="{StaticResource CardBox}" Padding="24" Margin="0,16,0,0">
+      <StackPanel>
+        <DockPanel>
+          <CheckBox x:Name="emergency" DockPanel.Dock="Right" VerticalAlignment="Center" AutomationProperties.Name="Emergency mode" Click="EmergencyClicked" />
+          <StackPanel Margin="0,0,24,0"><TextBlock Text="Emergency mode" /><TextBlock Text="Flashes blue and red on the devices chosen in Quick Lighting when the CPU or GPU is too hot. Your effect returns after it cools down. Fan speeds are not changed." TextWrapping="Wrap" Style="{StaticResource Hint}" Margin="0,2,0,0" /></StackPanel>
+        </DockPanel>
+        <Border Height="1" Background="{StaticResource CardLine}" Margin="0,18" />
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="32" /><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+          <StackPanel><TextBlock x:Name="cpuLimitText" /><Slider x:Name="cpuLimit" Minimum="60" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1" Margin="0,8,0,0" AutomationProperties.Name="CPU limit" ValueChanged="LimitChanged" /></StackPanel>
+          <StackPanel Grid.Column="2"><TextBlock x:Name="gpuLimitText" /><Slider x:Name="gpuLimit" Minimum="60" Maximum="100" IsSnapToTickEnabled="True" TickFrequency="1" Margin="0,8,0,0" AutomationProperties.Name="GPU limit" ValueChanged="LimitChanged" /></StackPanel>
+          <Button Grid.Column="3" Content="Test for 10 s" VerticalAlignment="Center" Margin="32,0,0,0" Click="TestClicked" />
+        </Grid>
+      </StackPanel>
+    </Border>
+    <Border Style="{StaticResource CardBox}" Padding="24" Margin="0,16,0,0">
+      <StackPanel>
+        <DockPanel>
+          <CheckBox x:Name="log" DockPanel.Dock="Right" VerticalAlignment="Center" AutomationProperties.Name="Keep a log" Click="LogClicked" />
+          <StackPanel Margin="0,0,24,0"><TextBlock Text="Keep a log" /><TextBlock Text="Records starts, errors and lost connections, to find out what failed. Off writes nothing. OpenRGB's own log follows this from its next start." TextWrapping="Wrap" Style="{StaticResource Hint}" Margin="0,2,0,0" /></StackPanel>
+        </DockPanel>
+        <Border Height="1" Background="{StaticResource CardLine}" Margin="0,18" />
+        <Grid x:Name="logLimits">
+          <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="32" /><ColumnDefinition /></Grid.ColumnDefinitions>
+          <StackPanel><TextBlock x:Name="logSizeText" /><Slider x:Name="logSize" Minimum="64" Maximum="1024" IsSnapToTickEnabled="True" TickFrequency="64" SmallChange="64" LargeChange="64" Margin="0,8,0,0" AutomationProperties.Name="Largest log file" ValueChanged="LogLimitChanged" /></StackPanel>
+          <StackPanel Grid.Column="2"><TextBlock x:Name="logLinesText" /><Slider x:Name="logLines" Minimum="10" Maximum="200" IsSnapToTickEnabled="True" TickFrequency="10" SmallChange="10" LargeChange="10" Margin="0,8,0,0" AutomationProperties.Name="Most log lines in 10 minutes" ValueChanged="LogLimitChanged" /></StackPanel>
+        </Grid>
+      </StackPanel>
+    </Border>
+  </StackPanel>
+  </ScrollViewer>
+</UserControl>

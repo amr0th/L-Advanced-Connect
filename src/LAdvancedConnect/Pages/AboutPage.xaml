@@ -1,0 +1,28 @@
+<UserControl x:Class="LAdvancedConnect.Pages.AboutPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="32,4,32,28">
+      <TextBlock Text="About" Style="{StaticResource PageTitle}" Margin="0,0,0,20" />
+      <Border Style="{StaticResource CardBox}" Padding="24">
+        <StackPanel>
+          <TextBlock FontSize="26" FontWeight="SemiBold" Foreground="White">L<Run Foreground="{StaticResource Cerulean}">·</Run>Advanced<Run Foreground="{StaticResource Cerulean}">·</Run>Connect</TextBlock>
+          <TextBlock x:Name="version" Style="{StaticResource Hint}" Margin="0,4,0,0" />
+          <Border Height="1" Background="{StaticResource CardLine}" Margin="0,18" />
+          <TextBlock Text="Author" Style="{StaticResource Hint}" />
+          <TextBlock Text="Ricardo Henriques" FontWeight="SemiBold" Foreground="White" Margin="0,2,0,14" />
+          <TextBlock Text="Contact" Style="{StaticResource Hint}" />
+          <TextBlock Margin="0,2,0,0"><Hyperlink NavigateUri="https://github.com/amr0th/L-Advanced-Connect/issues" Foreground="{StaticResource Cerulean}" RequestNavigate="OpenLink">github.com/amr0th/L-Advanced-Connect</Hyperlink></TextBlock>
+        </StackPanel>
+      </Border>
+      <Border Style="{StaticResource CardBox}" Padding="24" Margin="0,16,0,0">
+        <DockPanel>
+          <Button x:Name="licences" DockPanel.Dock="Right" Content="View licences" VerticalAlignment="Center" Margin="24,0,0,0" Click="LicencesClicked" />
+          <StackPanel>
+            <TextBlock Text="Third-party software" />
+            <TextBlock Text="Uses OpenRGB, FFmpeg and LibreHardwareMonitor, each under its own licence." TextWrapping="Wrap" Style="{StaticResource Hint}" Margin="0,2,0,0" />
+          </StackPanel>
+        </DockPanel>
+      </Border>
+      <TextBlock Text="An independent program, not made or supported by Lian Li." Style="{StaticResource Hint}" Margin="4,16,0,0" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
