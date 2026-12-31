@@ -58,7 +58,8 @@ Para publicar uma release: subir `<Version>` no `LAdvancedConnect.csproj`, fazer
 `git tag v0.9.0` e `git push origin v0.9.0`.
 
 O OpenRGB vem do ficheiro `OpenRGB.win.amd64.zip` de uma release de https://github.com/amr0th/OpenRGB/releases.
-Para mudar de release, atualizar `OPENRGB_RELEASE` no `ci.yml` e o SHA-256 em `installer\openrgb.sha256`. Numa cópia nova,
+Para usar a mais recente, `installer\update-openrgb.ps1` (ou `-Release <tag>` para outra): atualiza o `ci.yml`, o SHA-256 e
+`vendor\OpenRGB`, e guarda a pasta anterior em `vendor`. Numa cópia nova,
 `installer\restore-openrgb.ps1 <OpenRGB.win.amd64.zip>` repõe `vendor\OpenRGB`. O teste de vídeo não verifica nada se o runner não tiver `ffmpeg`.
 
 As falhas de arranque e as quedas do OpenRGB ficam em `%LOCALAPPDATA%\L-Advanced-Connect\log.txt`; o estado do OpenRGB aparece no fundo do menu.
