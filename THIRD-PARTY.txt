@@ -1,4 +1,4 @@
-L-Connect Advanced uses these separate programs and libraries:
+L-Advanced-Connect uses these separate programs and libraries:
 
 OpenRGB (folder OpenRGB), GPL-2.0-or-later. https://gitlab.com/CalcProgrammer1/OpenRGB
   Built from that repository with support for two more HyperX devices. The changed source is at

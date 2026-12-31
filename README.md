@@ -1,4 +1,4 @@
-# L-Connect Advanced
+# L-Advanced-Connect
 
 (pasta e ficheiro executável: `LConnectClone`)
 
@@ -38,8 +38,8 @@ os ícones e os textos são próprios. Não inclui ficheiros da Lian Li.
 
 GIF animados e vídeos são convertidos com `ffmpeg` e tocam em ciclo nos dois ecrãs (por testar no ecrã real).
 
-`installer\build.ps1` cria `installer\output\L-Connect-Advanced-Setup.exe` (Inno Setup 6; traz o .NET e o OpenRGB).
-O ffmpeg não vem incluído: se faltar, o programa pergunta ao abrir (ou em Settings), descarrega a versão 9.1 do gyan.dev, confirma o SHA-256 e instala-a.
+`installer\build.ps1` cria `installer\output\L-Advanced-Connect-Setup.exe` (Inno Setup 6; traz o .NET e o OpenRGB).
+O ffmpeg não vem incluído: se faltar, o programa pergunta ao abrir (ou em Settings), descarrega a versão 9.1 do gyan.dev, confirma o SHA-256 e instala-a. Com direitos de administrador, só usa o que está em pastas protegidas, e não o do PATH.
 A pasta `components`, ao lado do instalador, é opcional: temas e letras do L-Connect 3 (só para uso próprio) e o driver PawnIO.
 
 O L-Connect 3 já não é preciso. Se estiver instalado, tem de estar fechado, com os seus serviços. Os temas dele são lidos da

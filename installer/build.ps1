@@ -1,4 +1,4 @@
-# Makes installer\output\L-Connect-Advanced-Setup.exe. Needs the .NET SDK and Inno Setup 6.
+# Makes installer\output\L-Advanced-Connect-Setup.exe. Needs the .NET SDK and Inno Setup 6.
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $publish = Join-Path $root 'publish'

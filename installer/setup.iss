@@ -2,11 +2,11 @@
 #define AppVersion GetVersionNumbersString("..\publish\LConnectClone.exe")
 [Setup]
 AppId={{6C0E3B0B-7F0D-4B0E-9C0E-3A5C7C0F2A41}
-AppName=L-Connect Advanced
+AppName=L-Advanced-Connect
 AppVersion={#AppVersion}
-AppVerName=L-Connect Advanced
+AppVerName=L-Advanced-Connect
 AppPublisher=Ricardo Henriques
-DefaultDirName={autopf}\L-Connect Advanced
+DefaultDirName={autopf}\L-Advanced-Connect
 DisableProgramGroupPage=yes
 PrivilegesRequired=admin
 PrivilegesRequiredOverridesAllowed=commandline
@@ -16,7 +16,7 @@ MinVersion=10.0.17763
 SetupIconFile=..\src\LConnectClone\app.ico
 UninstallDisplayIcon={app}\LConnectClone.exe
 OutputDir=output
-OutputBaseFilename=L-Connect-Advanced-Setup
+OutputBaseFilename=L-Advanced-Connect-Setup
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
@@ -27,6 +27,9 @@ RestartApplications=no
 Name: desktopicon; Description: "Create a desktop shortcut"
 
 [InstallDelete]
+; The name until version 0.7.2. An update stays in the folder that is already in use.
+Type: files; Name: "{autoprograms}\L-Connect Advanced.lnk"
+Type: files; Name: "{autodesktop}\L-Connect Advanced.lnk"
 Type: filesandordirs; Name: "{app}\OpenRGB"
 
 [UninstallDelete]
@@ -42,15 +45,16 @@ Source: "{src}\components\themes\*"; DestDir: "{localappdata}\LConnectClone\l-co
 Source: "{src}\components\fonts\*"; DestDir: "{localappdata}\LConnectClone\fonts"; Flags: external skipifsourcedoesntexist onlyifdoesntexist uninsneveruninstall
 
 [Icons]
-Name: "{autoprograms}\L-Connect Advanced"; Filename: "{app}\LConnectClone.exe"
-Name: "{autodesktop}\L-Connect Advanced"; Filename: "{app}\LConnectClone.exe"; Tasks: desktopicon
+Name: "{autoprograms}\L-Advanced-Connect"; Filename: "{app}\LConnectClone.exe"
+Name: "{autodesktop}\L-Advanced-Connect"; Filename: "{app}\LConnectClone.exe"; Tasks: desktopicon
 
 [Run]
 Filename: "{src}\components\PawnIO_setup.exe"; Parameters: "-install -silent"; StatusMsg: "Installing the PawnIO driver..."; Check: InstallsPawnIO
-Filename: "{app}\LConnectClone.exe"; Description: "Open L-Connect Advanced"; Flags: nowait postinstall skipifsilent runascurrentuser
+Filename: "{app}\LConnectClone.exe"; Description: "Open L-Advanced-Connect"; Flags: nowait postinstall skipifsilent runascurrentuser
 
 [UninstallRun]
-Filename: "{sys}\schtasks.exe"; Parameters: "/Delete /F /TN ""L-Connect Advanced"""; Flags: runhidden; RunOnceId: "LogonTask"
+Filename: "{sys}\schtasks.exe"; Parameters: "/Delete /F /TN ""L-Advanced-Connect"""; Flags: runhidden; RunOnceId: "LogonTask"
+Filename: "{sys}\schtasks.exe"; Parameters: "/Delete /F /TN ""L-Connect Advanced"""; Flags: runhidden; RunOnceId: "OldLogonTask"
 
 [Registry]
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueName: "LConnectClone"; Flags: uninsdeletevalue dontcreatekey
@@ -61,7 +65,7 @@ function InitializeUninstall: Boolean;
 begin
   Result := True;
   while Result and CheckForMutexes('Local\LConnectClone.Running') do
-    Result := not UninstallSilent and (MsgBox('L-Connect Advanced is running. Right-click its icon next to the clock and choose "Close completely", then try again.', mbError, MB_RETRYCANCEL) = IDRETRY);
+    Result := not UninstallSilent and (MsgBox('L-Advanced-Connect is running. Right-click its icon next to the clock and choose "Close completely", then try again.', mbError, MB_RETRYCANCEL) = IDRETRY);
 end;
 
 function MissesPawnIO: Boolean;

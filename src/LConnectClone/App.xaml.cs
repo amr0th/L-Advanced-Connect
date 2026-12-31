@@ -41,7 +41,7 @@ public partial class App : Application
         base.OnStartup(e);
         DispatcherUnhandledException += (_, args) =>
         {
-            MessageBox.Show(args.Exception.Message, "L-Connect Advanced", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(args.Exception.Message, "L-Advanced-Connect", MessageBoxButton.OK, MessageBoxImage.Error);
             args.Handled = true;
         };
         // "--no-prompt" is a normal start that never asks for administrator rights.
@@ -70,6 +70,7 @@ public partial class App : Application
         // "--shot <folder>" saves a picture of every page and closes. It never talks to the devices.
         if (e.Args is ["--shot", var folder]) _ = window.SavePagesAsync(folder);
         else { WatchHeat(); _ = StartLightsAsync(); }
+        if (IsNormalRun && Administrator.IsActive) _ = Task.Run(LogonTask.Rename);
         if (IsNormalRun && Settings.Current.AskForFFmpeg && PanelVideo.FFmpeg() is null) FFmpegWindow.Open();
     }
 

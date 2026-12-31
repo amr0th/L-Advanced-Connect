@@ -8,10 +8,21 @@ namespace LConnectClone.Core;
 public static class LogonTask
 {
     /// <summary>The uninstaller deletes the task by this name.</summary>
-    public const string Name = "L-Connect Advanced";
+    public const string Name = "L-Advanced-Connect";
+    /// <summary>The name until version 0.7.2.</summary>
+    private const string OldName = "L-Connect Advanced";
 
-    public static bool Exists => Run("/Query", "/TN", Name);
-    public static bool Delete() => Run("/Delete", "/F", "/TN", Name);
+    public static bool Exists => Run("/Query", "/TN", Name) || Run("/Query", "/TN", OldName);
+
+    public static bool Delete()
+    {
+        Run("/Delete", "/F", "/TN", Name);
+        Run("/Delete", "/F", "/TN", OldName);
+        return !Exists;
+    }
+
+    /// <summary>Gives a task of an older version the new name. Needs administrator rights.</summary>
+    public static void Rename() { if (Run("/Query", "/TN", OldName)) Create(); }
 
     public static bool Create()
     {
@@ -20,7 +31,9 @@ public static class LogonTask
         {
             using var user = WindowsIdentity.GetCurrent();
             File.WriteAllText(file, Xml(user.User!.Value, Environment.ProcessPath!), System.Text.Encoding.Unicode);
-            return Run("/Create", "/F", "/TN", Name, "/XML", file);
+            if (!Run("/Create", "/F", "/TN", Name, "/XML", file)) return false;
+            Run("/Delete", "/F", "/TN", OldName); // does not close the program it opened
+            return true;
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return false; }
         finally { File.Delete(file); }

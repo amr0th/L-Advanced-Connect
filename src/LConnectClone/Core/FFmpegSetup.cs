@@ -34,7 +34,7 @@ public static class FFmpegSetup
             using (File.Create(Path.Combine(folder, "write.tmp"), 1, FileOptions.DeleteOnClose)) { }
             return folder;
         }
-        catch (Exception e) when (e is UnauthorizedAccessException or IOException) { return UserFolder; }
+        catch (Exception e) when ((e is UnauthorizedAccessException or IOException) && !Administrator.IsActive) { return UserFolder; } // an administrator would not use it from there
     }
 
     public static async Task InstallAsync(HttpMessageHandler source, string sha256, string folder, IProgress<double> progress, CancellationToken stop)

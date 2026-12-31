@@ -12,12 +12,12 @@ public sealed class TrayIcon : IDisposable
     public TrayIcon(Action open, Action exit)
     {
         var menu = new Forms.ContextMenuStrip();
-        var first = menu.Items.Add("Open L-Connect Advanced", null, (_, _) => open());
+        var first = menu.Items.Add("Open L-Advanced-Connect", null, (_, _) => open());
         first.Font = new System.Drawing.Font(first.Font, System.Drawing.FontStyle.Bold);
         menu.Items.Add(new Forms.ToolStripSeparator());
         menu.Items.Add("Close completely", null, (_, _) => exit());
         using var picture = Application.GetResourceStream(new Uri("pack://application:,,,/app.ico")).Stream;
-        icon = new() { Text = "L-Connect Advanced", Icon = new System.Drawing.Icon(picture, Forms.SystemInformation.SmallIconSize), ContextMenuStrip = menu };
+        icon = new() { Text = "L-Advanced-Connect", Icon = new System.Drawing.Icon(picture, Forms.SystemInformation.SmallIconSize), ContextMenuStrip = menu };
         icon.MouseClick += (_, e) => { if (e.Button == Forms.MouseButtons.Left) open(); };
         icon.BalloonTipClicked += (_, _) => open();
     }
@@ -29,7 +29,7 @@ public sealed class TrayIcon : IDisposable
     {
         if (explained) return;
         explained = true;
-        icon.ShowBalloonTip(5000, "L-Connect Advanced is still running", "Fans, lights and screens stay on. Right-click this icon to close completely.", Forms.ToolTipIcon.None);
+        icon.ShowBalloonTip(5000, "L-Advanced-Connect is still running", "Fans, lights and screens stay on. Right-click this icon to close completely.", Forms.ToolTipIcon.None);
     }
 
     public void Dispose()

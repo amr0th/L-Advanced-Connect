@@ -357,6 +357,16 @@ public class ThemeAndWirelessTests(Xunit.Abstractions.ITestOutputHelper log)
     }
 
     [Fact]
+    public void An_administrator_never_runs_ffmpeg_from_a_folder_of_the_user()
+    {
+        var path = Environment.GetEnvironmentVariable("PATH")!.Split(';', StringSplitOptions.RemoveEmptyEntries).Select(f => f.Trim('"')).ToList();
+        var user = PanelVideo.FFmpegFolders(false).ToList();
+        Assert.Contains(FFmpegSetup.UserFolder, user);
+        Assert.Subset(user.ToHashSet(), path.ToHashSet());
+        Assert.Equal([Path.Combine(AppContext.BaseDirectory, "ffmpeg"), AppContext.BaseDirectory, Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), @"Lian-Li\L-Connect 3\x64")], PanelVideo.FFmpegFolders(true));
+    }
+
+    [Fact]
     public void Logon_task_is_valid_xml_even_with_odd_paths()
     {
         var task = System.Xml.Linq.XDocument.Parse(LogonTask.Xml("S-1-5-21-1", @"C:\A & B\x.exe"));

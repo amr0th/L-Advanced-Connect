@@ -7,11 +7,11 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationIcon>app.ico</ApplicationIcon>
-    <AssemblyTitle>L-Connect Advanced</AssemblyTitle>
-    <Product>L-Connect Advanced</Product>
+    <AssemblyTitle>L-Advanced-Connect</AssemblyTitle>
+    <Product>L-Advanced-Connect</Product>
     <NoWarn>$(NoWarn);SYSLIB5005</NoWarn>
     <Authors>Ricardo Henriques</Authors>
-    <Version>0.7.2</Version>
+    <Version>0.8.0</Version>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="LibreHardwareMonitorLib" Version="0.9.6" />

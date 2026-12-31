@@ -24,6 +24,6 @@ public partial class AboutPage : UserControl
     private static void Open(string target)
     {
         try { Process.Start(new ProcessStartInfo(target) { UseShellExecute = true }); }
-        catch (Win32Exception e) { MessageBox.Show(e.Message, "L-Connect Advanced", MessageBoxButton.OK, MessageBoxImage.Information); } // no e-mail program, for example
+        catch (Win32Exception e) { MessageBox.Show(e.Message, "L-Advanced-Connect", MessageBoxButton.OK, MessageBoxImage.Information); } // no browser, for example
     }
 }

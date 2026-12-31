@@ -114,10 +114,21 @@ public static class PanelVideo
     private static readonly string Cache = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "LConnectClone", "video");
 
     /// <summary>The copy from <see cref="FFmpegSetup"/>, or one next to this program, on the PATH, or in the local L-Connect 3 installation.</summary>
-    public static string? FFmpeg() =>
-        (Environment.GetEnvironmentVariable("PATH") ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries).Prepend(FFmpegSetup.UserFolder).Prepend(AppContext.BaseDirectory).Prepend(Path.Combine(AppContext.BaseDirectory, "ffmpeg"))
-            .Append(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), @"Lian-Li\L-Connect 3\x64"))
-            .Select(folder => Path.Combine(folder.Trim('"'), "ffmpeg.exe")).FirstOrDefault(File.Exists);
+    public static string? FFmpeg() => FFmpegFolders(Administrator.IsActive).Select(folder => Path.Combine(folder, "ffmpeg.exe")).FirstOrDefault(File.Exists);
+
+    /// <summary>With administrator rights, only folders that need the same rights to write to:
+    /// in the others, any program of the user could leave its own ffmpeg.exe and get those rights.</summary>
+    public static IEnumerable<string> FFmpegFolders(bool administrator)
+    {
+        yield return Path.Combine(AppContext.BaseDirectory, "ffmpeg");
+        yield return AppContext.BaseDirectory;
+        if (!administrator)
+        {
+            yield return FFmpegSetup.UserFolder;
+            foreach (var folder in (Environment.GetEnvironmentVariable("PATH") ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries)) yield return folder.Trim('"');
+        }
+        yield return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), @"Lian-Li\L-Connect 3\x64");
+    }
 
     /// <returns>The filter ffmpeg needs, or null when the file can be sent as it is.</returns>
     /// <param name="turned">The file is portrait already, although the theme is landscape.</param>

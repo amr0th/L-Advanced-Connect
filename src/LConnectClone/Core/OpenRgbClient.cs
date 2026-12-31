@@ -41,7 +41,7 @@ public sealed class OpenRgbClient : IDisposable
         try
         {
             Ask(Packet.Version, 0, UInt(Protocol));
-            Send(Packet.ClientName, 0, Encoding.ASCII.GetBytes("L-Connect Advanced\0"));
+            Send(Packet.ClientName, 0, Encoding.ASCII.GetBytes("L-Advanced-Connect\0"));
         }
         catch { tcp.Dispose(); throw; }
     }

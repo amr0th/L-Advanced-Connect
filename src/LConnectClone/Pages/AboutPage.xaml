@@ -4,13 +4,13 @@
       <TextBlock Text="About" Style="{StaticResource PageTitle}" Margin="0,0,0,20" />
       <Border Style="{StaticResource CardBox}" Padding="24">
         <StackPanel>
-          <TextBlock FontSize="26" FontWeight="SemiBold" Foreground="White">L<Run Foreground="{StaticResource Cerulean}">·</Run>Connect Advanced</TextBlock>
+          <TextBlock FontSize="26" FontWeight="SemiBold" Foreground="White">L<Run Foreground="{StaticResource Cerulean}">·</Run>Advanced<Run Foreground="{StaticResource Cerulean}">·</Run>Connect</TextBlock>
           <TextBlock x:Name="version" Style="{StaticResource Hint}" Margin="0,4,0,0" />
           <Border Height="1" Background="{StaticResource CardLine}" Margin="0,18" />
           <TextBlock Text="Author" Style="{StaticResource Hint}" />
           <TextBlock Text="Ricardo Henriques" FontWeight="SemiBold" Foreground="White" Margin="0,2,0,14" />
           <TextBlock Text="Contact" Style="{StaticResource Hint}" />
-          <TextBlock Margin="0,2,0,0"><Hyperlink NavigateUri="mailto:ricardo.n.henriques@gmail.com?subject=L-Connect%20Advanced" Foreground="{StaticResource Cerulean}" RequestNavigate="OpenLink">ricardo.n.henriques@gmail.com</Hyperlink></TextBlock>
+          <TextBlock Margin="0,2,0,0"><Hyperlink NavigateUri="https://github.com/amr0th/LConnectClone/issues" Foreground="{StaticResource Cerulean}" RequestNavigate="OpenLink">github.com/amr0th/LConnectClone</Hyperlink></TextBlock>
         </StackPanel>
       </Border>
       <Border Style="{StaticResource CardBox}" Padding="24" Margin="0,16,0,0">
