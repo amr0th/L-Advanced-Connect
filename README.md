@@ -51,8 +51,11 @@ O repositório não inclui `vendor\` (binários), `publish\` nem `installer\outp
 
 ## GitHub Actions
 
-`.github/workflows/ci.yml` corre os testes em cada push para `main` e em cada pull request. Para gerar o instalador:
-Actions > CI > Run workflow, e escolher o ramo. O instalador fica nos artefactos dessa execução durante 30 dias.
+`.github/workflows/ci.yml` corre os testes em cada pull request e, em cada push para `main`, gera também o instalador, que fica nos
+artefactos dessa execução durante 30 dias. Actions > CI > Run workflow faz o mesmo a partir de qualquer ramo.
+
+Para publicar uma release: subir `<Version>` no `LAdvancedConnect.csproj`, fazer commit e enviar uma tag igual, por exemplo
+`git tag v0.9.0` e `git push origin v0.9.0`.
 
 O OpenRGB vem do ficheiro `OpenRGB.win.amd64.zip` de uma release de https://github.com/amr0th/OpenRGB/releases.
 Para mudar de release, atualizar `OPENRGB_RELEASE` no `ci.yml` e o SHA-256 em `installer\openrgb.sha256`. Numa cópia nova,

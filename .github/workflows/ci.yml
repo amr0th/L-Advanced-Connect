@@ -1,10 +1,11 @@
 name: CI
 
-# Tests run on every push to main and every pull request.
-# "Run workflow" in the Actions tab also builds the installer, from any branch.
+# Pull requests: tests. Pushes to main and "Run workflow": tests and installer.
+# A tag such as v0.9.0 also publishes the installer as a release.
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
 
@@ -35,7 +36,7 @@ jobs:
 
   installer:
     name: Installer
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name != 'pull_request'
     needs: test
     runs-on: windows-latest
     timeout-minutes: 30
@@ -44,6 +45,11 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 8.0.x
+      - name: Check that the tag is the version of the program
+        if: github.ref_type == 'tag'
+        run: |
+          $version = ([xml](Get-Content src/LAdvancedConnect/LAdvancedConnect.csproj)).SelectSingleNode('//Version').InnerText
+          if ($env:GITHUB_REF_NAME -ne "v$version") { throw "The tag is $env:GITHUB_REF_NAME, but the program is v$version" }
       - name: Get OpenRGB
         env:
           GH_TOKEN: ${{ github.token }}
@@ -61,3 +67,28 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 30
+
+  release:
+    name: Release
+    if: github.ref_type == 'tag' && github.event_name == 'push'
+    needs: installer
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: L-Advanced-Connect-Setup-${{ github.run_number }}
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sha256sum L-Advanced-Connect-Setup.exe > SHA256SUMS.txt
+          cat > notes.md <<'EOF'
+          Windows 10 (1809) or later, 64-bit. Download and run `L-Advanced-Connect-Setup.exe`. It is not signed, so Windows may ask for confirmation.
+
+          An independent program, not made or supported by Lian Li. It includes OpenRGB (GPL-2.0-or-later), whose source is at https://github.com/amr0th/OpenRGB.
+          EOF
+          gh release create "$GITHUB_REF_NAME" L-Advanced-Connect-Setup.exe SHA256SUMS.txt --verify-tag --title "L-Advanced-Connect ${GITHUB_REF_NAME#v}" --notes-file notes.md --generate-notes
